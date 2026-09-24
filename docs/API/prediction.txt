@@ -1,0 +1,43 @@
+Endpoint: POST /api/predict
+Purpose: Predict an ASL sign from a 30 temporal frames × 1662 keypoint feature matrix.
+Authentication: Required (Bearer JWT)
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Request Body:
+{
+  "keypoints": [
+    [0.1, 0.2, ... 1662 float values ...],
+    ... 30 frames ...
+  ]
+}
+
+Expected Response:
+{
+  "label": "HELLO",
+  "confidence": 0.94,
+  "top_k": [
+    {
+      "label": "HELLO",
+      "confidence": 0.94
+    },
+    {
+      "label": "THANK_YOU",
+      "confidence": 0.03
+    },
+    {
+      "label": "YES",
+      "confidence": 0.01
+    }
+  ],
+  "model_version": "asl_cnn_v1"
+}
+
+Possible Errors:
+400 - Invalid keypoint shape (must be strictly 30x1662)
+401 - Unauthorized
+503 - Model unavailable
+500 - Internal server error
+
+Database Tables Used: None (pure ML inference)

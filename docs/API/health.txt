@@ -1,0 +1,23 @@
+Endpoint: GET /health
+Purpose: Application, Database, and ML Inference health check.
+Authentication: Not Required
+Request Body: None
+
+Expected Healthy Response:
+{
+  "status": "healthy",
+  "database": "connected",
+  "model": "loaded",
+  "model_info": {
+    "status": "loaded",
+    "type": "mock_placeholder",
+    "version": "asl_cnn_v1"
+  }
+}
+
+Degraded Response:
+{
+  "status": "degraded",
+  "database": "connected",
+  "model": "unavailable"
+}

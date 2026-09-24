@@ -1,0 +1,78 @@
+Endpoint: POST /api/auth/signup
+Purpose: Register a new user account.
+Authentication: Not Required
+Request Body:
+{
+  "email": "user@example.com",
+  "username": "user123",
+  "password": "Password123!"
+}
+Expected Response:
+{
+  "id": 1,
+  "email": "user@example.com",
+  "username": "user123",
+  "avatar_url": null,
+  "created_at": "2026-09-25T00:00:00Z",
+  "stats": {
+    "total_xp": 0,
+    "streak_count": 0,
+    "longest_streak": 0,
+    "lessons_completed": 0,
+    "total_accuracy": 100.0
+  }
+}
+Possible Errors:
+400 - Email or username already taken
+Database Tables Used: users, user_stats, user_progress
+
+Endpoint: POST /api/auth/login
+Purpose: Authenticate user credentials and return JWT tokens.
+Authentication: Not Required
+Request Body:
+{
+  "email": "user@example.com",
+  "password": "Password123!"
+}
+Expected Response:
+{
+  "access_token": "eyJhbGciOi...",
+  "refresh_token": "eyJhbGciOi...",
+  "token_type": "bearer",
+  "expires_in": 86400
+}
+Possible Errors:
+401 - Invalid email or password
+Database Tables Used: users, refresh_tokens
+
+Endpoint: POST /api/auth/refresh
+Purpose: Exchange valid refresh token for a new access token.
+Authentication: Not Required
+Request Body:
+{
+  "refresh_token": "eyJhbGciOi..."
+}
+Expected Response:
+{
+  "access_token": "eyJhbGciOi...",
+  "refresh_token": "eyJhbGciOi...",
+  "token_type": "bearer",
+  "expires_in": 86400
+}
+Possible Errors:
+401 - Invalid or expired refresh token
+Database Tables Used: refresh_tokens
+
+Endpoint: POST /api/auth/logout
+Purpose: Revoke active user refresh token.
+Authentication: Not Required
+Request Body:
+{
+  "refresh_token": "eyJhbGciOi..."
+}
+Expected Response:
+{
+  "success": true,
+  "message": "Successfully logged out."
+}
+Database Tables Used: refresh_tokens

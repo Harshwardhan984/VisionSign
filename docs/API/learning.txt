@@ -1,0 +1,53 @@
+Endpoint: GET /api/learning/roadmap
+Purpose: Get vertical winding learning roadmap with Units, Lessons, and User progress states.
+Authentication: Required (Bearer JWT)
+Request Body: None
+Expected Response:
+{
+  "units": [
+    {
+      "id": 1,
+      "title": "Unit 1: Basic Greetings",
+      "description": "Master essential ASL greetings.",
+      "order": 1,
+      "icon": "hand-wave",
+      "lessons": [
+        {
+          "id": 1,
+          "title": "Hello",
+          "description": "Learn Hello sign",
+          "order": 1,
+          "status": "completed",
+          "xp": 10,
+          "signs": []
+        }
+      ]
+    }
+  ]
+}
+Database Tables Used: units, lessons, user_progress, signs
+
+Endpoint: GET /api/learning/lessons/{lesson_id}
+Purpose: Retrieve lesson detail and target sign descriptions.
+Authentication: Required (Bearer JWT)
+Request Body: None
+Expected Response: Lesson detail object with signs array.
+Database Tables Used: lessons, signs, user_progress
+
+Endpoint: POST /api/learning/lessons/{lesson_id}/start
+Purpose: Mark lesson as in_progress for user.
+Authentication: Required (Bearer JWT)
+Database Tables Used: user_progress
+
+Endpoint: POST /api/learning/lessons/{lesson_id}/complete
+Purpose: Complete lesson, award XP, update streak, unlock next lesson in roadmap.
+Authentication: Required (Bearer JWT)
+Expected Response:
+{
+  "success": true,
+  "xp_gained": 10,
+  "total_xp": 1250,
+  "streak_count": 13,
+  "next_lesson_id": 2
+}
+Database Tables Used: user_progress, user_stats, lessons, units

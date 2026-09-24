@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1CB0F6;
+  --primary-dark: #0A69C4;
+  --primary-light: #84D8FF;
+  --accent-gold: #FFC800;
+  --gold-dark: #E5B200;
+  --success: #58CC02;
+  --success-dark: #46A302;
+  --background: #F4F7FB;
+  --surface: #FFFFFF;
+  --text: #3C3C3C;
+  --muted: #777777;
+  --border: #E5E5E5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header & Navbar Styling */
+header {
+  background-color: #FFFFFF;
+  border-bottom: 2px solid #E5E5E5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 3D Push Button Styles */
+.btn-duo-primary {
+  background-color: #1CB0F6 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #0A69C4 !important;
+  box-shadow: 0 4px 0 0 #0A69C4 !important;
+  border-radius: 1rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.1s ease !important;
+}
+.btn-duo-primary:hover {
+  background-color: #24B8FE !important;
+}
+.btn-duo-primary:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 0 0 0 #0A69C4 !important;
+}
+
+.btn-duo-success {
+  background-color: #58CC02 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #46A302 !important;
+  box-shadow: 0 4px 0 0 #46A302 !important;
+  border-radius: 1rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.1s ease !important;
+}
+.btn-duo-success:hover {
+  background-color: #61DF04 !important;
+}
+.btn-duo-success:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 0 0 0 #46A302 !important;
+}
+
+.btn-duo-gold {
+  background-color: #FFC800 !important;
+  color: #3C3C3C !important;
+  border: 2px solid #E5B200 !important;
+  box-shadow: 0 4px 0 0 #E5B200 !important;
+  border-radius: 1rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.1s ease !important;
+}
+.btn-duo-gold:hover {
+  background-color: #FFD21A !important;
+}
+.btn-duo-gold:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 0 0 0 #E5B200 !important;
+}
+
+.btn-duo-outline {
+  background-color: #FFFFFF !important;
+  color: #3C3C3C !important;
+  border: 2px solid #E5E5E5 !important;
+  box-shadow: 0 4px 0 0 #E5E5E5 !important;
+  border-radius: 1rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: all 0.1s ease !important;
+}
+.btn-duo-outline:hover {
+  background-color: #F7F9FC !important;
+  border-color: #D6D6D6 !important;
+}
+.btn-duo-outline:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 0 0 0 #E5E5E5 !important;
+}
+
+/* Card Styling */
+.card-duo {
+  background-color: #FFFFFF;
+  border: 2px solid #E5E5E5;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 0 0 #E5E5E5;
+  transition: all 0.2s ease;
+}
+
+/* Node pulse glow */
+@keyframes duo-pulse {
+  0%, 100% {
+    box-shadow: 0 6px 0 0 #0A69C4, 0 0 0 0 rgba(28, 176, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 6px 0 0 #0A69C4, 0 0 0 12px rgba(28, 176, 246, 0);
+  }
+}
+
+.node-active-pulse {
+  animation: duo-pulse 2s infinite;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F7FB;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D6D6;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1CB0F6;
+}

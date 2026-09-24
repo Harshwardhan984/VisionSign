@@ -1,0 +1,33 @@
+Endpoint: GET /api/progress/me
+Purpose: Retrieve user progress summary including XP, streak, lessons completed, and accuracy.
+Authentication: Required (Bearer JWT)
+Expected Response:
+{
+  "total_xp": 1240,
+  "streak_count": 12,
+  "longest_streak": 15,
+  "lessons_completed": 8,
+  "total_accuracy": 94.5,
+  "last_active_date": "2026-09-25T00:00:00Z"
+}
+Database Tables Used: user_stats
+
+Endpoint: GET /api/progress/streak
+Purpose: Get streak stats.
+Authentication: Required (Bearer JWT)
+Expected Response:
+{
+  "streak_count": 12,
+  "longest_streak": 15,
+  "last_active_date": "2026-09-25T00:00:00Z"
+}
+Database Tables Used: user_stats
+
+Endpoint: GET /api/progress/xp
+Purpose: Get total XP.
+Authentication: Required (Bearer JWT)
+Expected Response:
+{
+  "total_xp": 1240
+}
+Database Tables Used: user_stats

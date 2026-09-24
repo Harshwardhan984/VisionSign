@@ -1,0 +1,49 @@
+WebSocket Endpoint: WS /ws/translate
+Purpose: Real-time continuous translation stream for live webcam camera frames.
+
+Protocol & Protocol Messages:
+Client message format:
+{
+  "keypoints": [0.1, 0.2, ... 1662 features ...]
+}
+
+Server response when buffering (< 30 frames):
+{
+  "type": "status",
+  "status": "buffering",
+  "frames": 17,
+  "required": 30
+}
+
+Server response when prediction available (30 frames buffer filled):
+{
+  "type": "prediction",
+  "label": "HELLO",
+  "confidence": 0.94,
+  "top_k": [
+    {"label": "HELLO", "confidence": 0.94},
+    {"label": "THANK_YOU", "confidence": 0.03}
+  ],
+  "model_version": "asl_cnn_v1"
+}
+
+
+WebSocket Endpoint: WS /ws/practice/{lesson_id}
+Purpose: Interactive lesson practice comparing user keypoint gestures against target ASL sign.
+
+Client message format:
+{
+  "target": "HELLO",
+  "keypoints": [0.1, 0.2, ... 1662 features ...]
+}
+
+Server response format:
+{
+  "type": "practice_result",
+  "correct": true,
+  "target": "HELLO",
+  "prediction": "HELLO",
+  "confidence": 0.94,
+  "xp": 10,
+  "top_k": [...]
+}

@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: visionsign_postgres
+    environment:
+      POSTGRES_USER: visionsign_user
+      POSTGRES_PASSWORD: visionsign_password
+      POSTGRES_DB: visionsign_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visionsign_user -d visionsign_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: visionsign_backend
+    environment:
+      - DATABASE_URL=postgresql://visionsign_user:visionsign_password@postgres:5432/visionsign_db
+      - JWT_SECRET=super_secret_jwt_key_visionsign_2026_change_in_production
+      - ACCESS_TOKEN_EXPIRE_MINUTES=1440
+      - MODEL_PATH=models/asl_cnn_v1.onnx
+      - MODEL_VERSION=asl_cnn_v1
+      - CORS_ORIGINS=["http://localhost:5173", "http://localhost:3000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: visionsign_frontend
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_WS_URL=ws://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

@@ -1,0 +1,17 @@
+Endpoint: GET /api/leaderboard/weekly
+Purpose: Retrieve top 50 users ranked by total XP for weekly gamified competition.
+Authentication: Not Required
+Expected Response:
+{
+  "leaderboard": [
+    {
+      "rank": 1,
+      "user_id": 1,
+      "name": "Harsh",
+      "avatar_url": null,
+      "xp": 1250,
+      "streak": 12
+    }
+  ]
+}
+Database Tables Used: user_stats, users
